@@ -1,5 +1,19 @@
-- 👋 Hi, I’m @Martinuschka
-- 👀 I’m interested in experimenting with different programming languages and technologies
-- 🌱 I’m currently investigating open source opportunities
-- 💞️ I’m looking to collaborate on new ideas for sustainability and ecologic solutions
-- 📫 How to reach me: GitHub
+```pseudo
+PROFILE Martinuschka
+{
+    handle = "@Martinuschka"
+
+    interests:
+        - Experimenting with different programming languages
+        - Exploring different technologies
+
+    currentActivity:
+        Investigate open source opportunities
+
+    collaboration:
+        New ideas for sustainability and ecologic solutions
+
+    contact:
+        Reach me on GitHub
+}
+```
