@@ -1,42 +1,28 @@
-```python
-from enum import Enum
-from dataclasses import dataclass, field
-from typing import List
+```lean
+inductive Interest
+  | programmingLanguages
+  | technologies
 
+inductive CurrentActivity
+  | openSource
 
-class Interest(str, Enum):
-    PROGRAMMING_LANGUAGES = "Experimenting with different programming languages"
-    TECHNOLOGIES = "Exploring different technologies"
+structure Contact where
+  platform : String := "GitHub"
+  handle : String := "@Martinuschka"
 
+structure Profile where
+  handle : String := "@Martinuschka"
+  interests : List Interest :=
+    [Interest.programmingLanguages, Interest.technologies]
+  currentActivity : CurrentActivity := CurrentActivity.openSource
+  collaboration : String :=
+    "New ideas for sustainability and ecologic solutions"
+  contact : Contact := {}
 
-class CurrentActivity(str, Enum):
-    OPEN_SOURCE = "Investigate open source opportunities"
+def martinuschka : Profile := {}
 
+def githubUrl (handle : String) : String :=
+  "https://github.com/" ++ handle.drop 1
 
-@dataclass(frozen=True)
-class Contact:
-    platform: str = "GitHub"
-    handle: str = "@Martinuschka"
-
-
-@dataclass
-class Profile:
-    handle: str = "@Martinuschka"
-    interests: List[Interest] = field(
-        default_factory=lambda: [
-            Interest.PROGRAMMING_LANGUAGES,
-            Interest.TECHNOLOGIES,
-        ]
-    )
-    current_activity: CurrentActivity = CurrentActivity.OPEN_SOURCE
-    collaboration: str = "New ideas for sustainability and ecologic solutions"
-    contact: Contact = field(default_factory=Contact)
-
-    @property
-    def github_url(self) -> str:
-        handle = self.handle.removeprefix("@")
-        return f"https://github.com/{handle}"
-
-
-martinuschka = Profile()
+#eval githubUrl martinuschka.handle
 ```
