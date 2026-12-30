@@ -1,10 +1,10 @@
 ```lean
 inductive Interest
-  | programmingLanguages
-  | technologies
+  | differentProgrammingLanguages
+  | newTechnologies
 
 inductive CurrentActivity
-  | openSource
+  | lookingOpenSourceOpportunity
 
 structure Contact where
   platform : String := "GitHub"
@@ -13,8 +13,8 @@ structure Contact where
 structure Profile where
   handle : String := "@Martinuschka"
   interests : List Interest :=
-    [Interest.programmingLanguages, Interest.technologies]
-  currentActivity : CurrentActivity := CurrentActivity.openSource
+    [Interest.differentProgrammingLanguages, Interest.newTechnologies]
+  currentActivity : CurrentActivity := CurrentActivity.lookingOpenSourceOpportunity
   collaboration : String :=
     "New ideas for sustainability and ecologic solutions"
   contact : Contact := {}
